@@ -1,0 +1,20 @@
+name: SAST 
+
+on: 
+  push: 
+    branches: 
+      - main
+
+permissions: 
+  contents: read
+
+jobs:
+  rule_check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ✈️ Checkout repository
+        uses: actions/checkout@v6
+  
+      - name: ☀️ Bearer SAST
+        uses: bearer/bearer-action@v2
